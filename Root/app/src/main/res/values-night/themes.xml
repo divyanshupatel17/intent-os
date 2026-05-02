@@ -1,0 +1,15 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Dark theme for IntentOS (Night) -->
+    <style name="Theme.IntentOS" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#8B5CF6</item>
+        <item name="colorPrimaryVariant">#6D3EC4</item>
+        <item name="colorOnPrimary">#EAEAEF</item>
+        <item name="colorSecondary">#8B5CF6</item>
+        <item name="colorSecondaryVariant">#6D3EC4</item>
+        <item name="colorOnSecondary">#EAEAEF</item>
+        <item name="android:statusBarColor">#0A0A0F</item>
+        <item name="android:navigationBarColor">#0A0A0F</item>
+        <item name="android:windowBackground">#0A0A0F</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
+    </style>
+</resources>

@@ -1,0 +1,342 @@
+IntentOS
+
+🧠 PROJECT OVERVIEW
+Working Title
+
+On-Device AI Accessibility Assistant
+
+One-line description
+
+An offline, privacy-first Android AI assistant that understands user intent (voice/text), plans multi-step actions, executes them safely using Accessibility APIs, and learns user behavior over time.
+
+🏗️ HIGH-LEVEL ARCHITECTURE
+User (Voice / Text)
+        ↓
+Speech-to-Text (STT)
+        ↓
+Intent Understanding (NLP)
+        ↓
+Task Planner (AI Brain)
+        ↓
+UI Perception (Accessibility Tree)
+        ↓
+Action Executor (Clicks / Swipes)
+        ↓
+Verifier + Feedback
+        ↓
+Memory & Learning System
+
+
+Everything is on-device.
+
+🧩 CORE MODULES (DETAILED)
+1️⃣ INPUT LAYER
+A. Voice Input
+
+Android SpeechRecognizer (offline preferred)
+
+Converts voice → text
+
+B. Text Input
+
+Typed commands
+
+Shortcut buttons (“Do last task”)
+
+2️⃣ INTENT UNDERSTANDING ENGINE (AIML CORE)
+Purpose
+
+Convert raw text into structured meaning
+
+Input
+"Send a message to John saying I'll be late"
+
+Output (Structured Intent Object)
+{
+  "intent": "SEND_MESSAGE",
+  "target_app": "WhatsApp",
+  "entities": {
+    "contact": "John",
+    "message": "I'll be late"
+  }
+}
+
+How it works
+
+Intent classification model (TinyBERT / MiniLM)
+
+Slot/entity extraction
+
+Context injection (last app, last contact)
+
+Why ML is needed
+
+Natural language variations
+
+Ambiguity handling
+
+Multilingual support later
+
+3️⃣ TASK PLANNER (THE BRAIN)
+Purpose
+
+Turn intent into ordered steps
+
+Example
+
+Intent: SEND_MESSAGE
+
+Planner Output:
+
+Step 1: Open WhatsApp
+Step 2: Find contact "John"
+Step 3: Focus message input
+Step 4: Type message
+Step 5: Send
+
+Implementation
+
+Hybrid system:
+
+Rule-based templates (initial)
+
+Learned step ranking (later)
+
+Why this separation matters (INTERVIEW GOLD)
+
+Intent understanding ≠ execution logic
+Planner makes system extensible & explainable
+
+4️⃣ UI PERCEPTION ENGINE (MOST IMPORTANT)
+What it does
+
+Reads Accessibility UI Tree of the active app.
+
+Example UI Tree Nodes
+Node {
+  class: Button
+  text: "Send"
+  contentDescription: "Send"
+  clickable: true
+}
+
+Node {
+  class: EditText
+  hint: "Type a message"
+}
+
+Output
+
+A semantic map of the screen:
+
+SEND_BUTTON → Node#23
+MESSAGE_BOX → Node#17
+SEARCH_BAR → Node#5
+
+5️⃣ SEMANTIC MATCHING (HOW IT KNOWS WHAT TO CLICK)
+
+This is where AI + logic meet.
+
+Matching signals used
+
+Text similarity (Send, Submit, ➤)
+
+ContentDescription
+
+Class type (Button, EditText)
+
+Position in hierarchy
+
+Historical success memory
+
+Ranking Example
+Candidate Nodes for SEND:
+1. Button(text="Send") → Score 0.92
+2. ImageView(desc="Arrow") → Score 0.81
+
+
+Top ranked node is chosen.
+
+6️⃣ ACTION EXECUTION ENGINE
+Supported actions
+
+Click
+
+Long click
+
+Scroll
+
+Swipe
+
+Type text
+
+Paste clipboard
+
+Execution pattern
+
+Perform action
+
+Wait for UI change
+
+Re-scan UI tree
+
+Validate next step
+
+Safety
+
+Only whitelisted apps
+
+Max actions per task
+
+Emergency stop gesture
+
+7️⃣ VERIFICATION & ERROR HANDLING
+After each step:
+
+Did UI change?
+
+Is expected element visible?
+
+Did task advance?
+
+If failure:
+
+Retry alternative node
+
+Ask user confirmation
+
+Abort safely
+
+8️⃣ MEMORY & LEARNING SYSTEM (AIML DEPTH)
+
+This is what separates you from automation apps.
+
+🧠 Memory Types
+A. User Memory
+
+Frequent contacts
+
+Preferred apps
+
+Typical phrasing
+
+B. UI Memory
+
+Successful UI patterns per app
+
+Node features (class, depth, text)
+
+C. Task Memory
+
+Step sequences that worked
+
+Time taken
+
+Failure reasons
+
+🧪 Learning Signals
+
+Task success
+
+User corrections
+
+Speed improvement
+
+Learning method
+
+Ranking model update
+
+Preference weighting
+
+Rule confidence tuning
+
+9️⃣ SPEECH OUTPUT (TTS)
+Purpose
+
+Explain what the AI is doing
+
+Example:
+
+“Opening WhatsApp… Sending message to John.”
+
+This builds trust.
+
+🔄 COMPLETE INSTRUCTION FLOW (END-TO-END)
+
+Let’s walk through one full cycle.
+
+USER
+
+“Reply yes to the last message”
+
+FLOW
+
+1️⃣ STT converts voice → text
+2️⃣ Intent engine detects:
+
+INTENT: REPLY
+MESSAGE: "Yes"
+TARGET: Last sender
+
+
+3️⃣ Planner creates steps:
+
+Open messaging app
+
+Open last chat
+
+Type reply
+
+Send
+
+4️⃣ UI perception scans screen
+5️⃣ Semantic matcher finds:
+
+Chat list
+
+Last chat
+
+Message box
+
+Send button
+
+6️⃣ Executor performs steps
+7️⃣ Verifier confirms success
+8️⃣ Memory updated:
+
+Preferred app
+
+Reply pattern
+
+📈 VERSIONED BUILD PLAN (VERY IMPORTANT)
+✅ V1 (4–6 weeks)
+
+5 intents only
+
+Rule-based planner
+
+No learning
+
+Manual confirmation
+
+✅ V2 (8–10 weeks)
+
+Memory storage
+
+Ranking improvements
+
+Reduced confirmations
+
+✅ V3 (Advanced)
+
+Preference learning
+
+Context awareness
+
+Faster execution
+
+🎤 INTERVIEW-READY SUMMARY (MEMORIZE)
+
+“My system parses user intent, converts it into structured actions, reads the accessibility UI tree to understand the screen semantically, maps intent roles to UI elements, executes actions step-by-step with verification, and learns user preferences and UI patterns over time — all on-device for privacy and low latency.”
+
+That answer alone can carry a 30-minute interview.

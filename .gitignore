@@ -1,0 +1,20 @@
+*.iml
+.gradle
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Android App builds
+Root/app/build/
+Root/.gradle/
+Root/local.properties
+Root/build/
+app/build/
+
+# Temp
+temporary/

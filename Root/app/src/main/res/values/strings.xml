@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">IntentOS</string>
+    <string name="accessibility_service_description">IntentOS uses accessibility to automate phone tasks — reading screen content, tapping buttons, typing text, and navigating apps on your behalf.</string>
+</resources>
